@@ -1,0 +1,470 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Remittance App API
+meta:
+  id: wrk_7364a1389a1c4d99bca5a9feb6defb0e
+  created: 1780636715244
+  modified: 1780636730711
+  description: ""
+collection:
+  - name: Auth
+    meta:
+      id: fld_f692b5d251294cff8c6740e078249386
+      created: 1780636769847
+      modified: 1780638675361
+      sortKey: -1780636769847
+      description: ""
+    children:
+      - url: localhost:8000/api/auth/register
+        name: Register User
+        meta:
+          id: req_e2efd473773a4d2ba39c3ae4cd12ed26
+          created: 1780636791691
+          modified: 1780842736675
+          isPrivate: false
+          description: ""
+          sortKey: -1780636794585
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "name": "Syahrullah",
+                "email": "syahrullah@test.com",
+                "password": "password123",
+                "password_confirmation": "password123"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8000/api/auth/login
+        name: Login User
+        meta:
+          id: req_1d52abd22e2b428cafe0bbdaa41d65bb
+          created: 1780638529581
+          modified: 1780823225135
+          isPrivate: false
+          description: ""
+          sortKey: -1780636794685
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "email": "syahrullah.mail@gmail.com",
+                "password": "password123"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8000/api/auth/me
+        name: Get Current User
+        meta:
+          id: req_975d311f64aa40ae91c80c362c871a66
+          created: 1780638676739
+          modified: 1780711103947
+          isPrivate: false
+          description: ""
+          sortKey: -1780638676739
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+          - name: Authorization
+            value: Bearer
+              eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE3ODA3MTAzNTgsImV4cCI6MTc4MDcxMzk1OCwibmJmIjoxNzgwNzEwMzU4LCJqdGkiOiJtMGhFWVp4dXMyRFpPM1FXIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJpZCI6MSwibmFtZSI6Iktob24gRG9lIiwiZW1haWwiOiJqb2huQGV4YW1wbGUuY29tIn0.CCjNag_4cFaulk05GdLM_XilWBzBTSpE-JcjI-aVSGo
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: User Profile
+    meta:
+      id: fld_65d2f971c1164cf7b947def1f9e6cda7
+      created: 1780710186211
+      modified: 1780720209871
+      sortKey: -1780710186211
+      description: ""
+    children:
+      - url: localhost:8000/api/profile
+        name: Submit Profle
+        meta:
+          id: req_f65ec3bab525480e831546ee7255fadf
+          created: 1780710221159
+          modified: 1780840905354
+          isPrivate: false
+          description: ""
+          sortKey: -1780713244330
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - name: birth_date
+              value: 1998-01-01
+              description: ""
+              disabled: false
+            - name: nationality
+              value: Indonesian
+              description: ""
+              disabled: false
+            - name: phone_number
+              value: "08123456789"
+              description: ""
+              disabled: false
+            - name: identity_number
+              value: "1234567890123456"
+              description: ""
+              disabled: false
+            - name: address
+              value: Jl. Sudirman No. 1, Jakarta
+              description: ""
+              disabled: false
+            - name: identity_card
+              value: ""
+              description: ""
+              disabled: false
+              fileName: C:\Users\syahr\Pictures\Screenshots\Screenshot (240).png
+              type: file
+            - name: selfie
+              value: ""
+              description: ""
+              disabled: false
+              fileName: C:\Users\syahr\Pictures\Screenshots\Screenshot (350).png
+              type: file
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+          - name: Authorization
+            value: Bearer
+              eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE3ODA4NDA4NzMsImV4cCI6MTc4MDg0NDQ3MywibmJmIjoxNzgwODQwODczLCJqdGkiOiJZWHY1RXhIdjc3SE9oWURDIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJpZCI6MSwibmFtZSI6IlN5YWhydWxsYWgiLCJlbWFpbCI6InN5YWhydWxsYWgubWFpbEBnbWFpbC5jb20ifQ.bQ_4Ao0MJsqxt8npeRwxtI7QWZRWfR5zOdiTRiIuT9c
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8000/api/profile
+        name: Show profile
+        meta:
+          id: req_42a6c82224cd4a03897fe94f062fb5b4
+          created: 1780716246931
+          modified: 1780840894148
+          isPrivate: false
+          description: ""
+          sortKey: -1780716246931
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+          - name: Authorization
+            value: Bearer
+              eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE3ODA4NDA4NzMsImV4cCI6MTc4MDg0NDQ3MywibmJmIjoxNzgwODQwODczLCJqdGkiOiJZWHY1RXhIdjc3SE9oWURDIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJpZCI6MSwibmFtZSI6IlN5YWhydWxsYWgiLCJlbWFpbCI6InN5YWhydWxsYWgubWFpbEBnbWFpbC5jb20ifQ.bQ_4Ao0MJsqxt8npeRwxtI7QWZRWfR5zOdiTRiIuT9c
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Recipients
+    meta:
+      id: fld_ffe57ff79aac4ef8990be28f10638171
+      created: 1780720222816
+      modified: 1780720222816
+      sortKey: -1780720222816
+      description: ""
+    children:
+      - url: localhost:8000/api/recipients
+        name: Get All Recipients by user id
+        meta:
+          id: req_79ce790c691749e9b8c70028163181b2
+          created: 1780720233237
+          modified: 1780732506875
+          isPrivate: false
+          description: ""
+          sortKey: -1780720233237
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+          - name: Authorization
+            value: Bearer
+              eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE3ODA3MzI0MDgsImV4cCI6MTc4MDczNjAwOCwibmJmIjoxNzgwNzMyNDA4LCJqdGkiOiI2WGZxTERzSDgyc2g1VzZBIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJpZCI6MSwibmFtZSI6Iktob24gRG9lIiwiZW1haWwiOiJqb2huQGV4YW1wbGUuY29tIn0.2ZNJlBawbgMY7y5JRT1ryKbijbhFDJeL_kWukiDQgmw
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8000/api/recipients
+        name: Create Recepient
+        meta:
+          id: req_e04604523a0440c99adb830b664bc2f5
+          created: 1780720467633
+          modified: 1780841441145
+          isPrivate: false
+          description: ""
+          sortKey: -1780718240084
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "country_code": "AUD",
+                "name": "John Doe",
+                "bank_account": "1234564345",
+            		"extra_details": {
+            			"domicile_address": "Jalan Jalan Saja"
+            		}
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+          - name: Authorization
+            value: Bearer
+              eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE3ODA4NDA4NzMsImV4cCI6MTc4MDg0NDQ3MywibmJmIjoxNzgwODQwODczLCJqdGkiOiJZWHY1RXhIdjc3SE9oWURDIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJpZCI6MSwibmFtZSI6IlN5YWhydWxsYWgiLCJlbWFpbCI6InN5YWhydWxsYWgubWFpbEBnbWFpbC5jb20ifQ.bQ_4Ao0MJsqxt8npeRwxtI7QWZRWfR5zOdiTRiIuT9c
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Transaction
+    meta:
+      id: fld_059092ca9d1445e4adcfb995e68de85e
+      created: 1780732547820
+      modified: 1780811194973
+      sortKey: -1780732547820
+      description: ""
+    children:
+      - url: localhost:8000/api/transactions
+        name: Get List Transaction
+        meta:
+          id: req_1653ee74096c4b7e9f1ec0353e342f38
+          created: 1780732551143
+          modified: 1780806564155
+          isPrivate: false
+          description: ""
+          sortKey: -1780732551143
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+          - name: Authorization
+            value: Bearer
+              eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE3ODA4MDU5OTMsImV4cCI6MTc4MDgwOTU5MywibmJmIjoxNzgwODA1OTkzLCJqdGkiOiJXQUY5VGJSa2prUlFXamRYIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJpZCI6MSwibmFtZSI6IlN5YWhydWxsYWgiLCJlbWFpbCI6InN5YWhydWxsYWgubWFpbEBnbWFpbC5jb20ifQ.ksSZ1yz52qhsvnBj0VlomtbsPJIxAQllksUxEZsqEqE
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8000/api/transactions
+        name: Transfer
+        meta:
+          id: req_f98a6b7d4a0e478abe4995765d92e7cc
+          created: 1780732572466
+          modified: 1780842407240
+          isPrivate: false
+          description: ""
+          sortKey: -1780732572466
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "recipient_id": 1,
+                "amount_idr": 500000,
+            		"user_voucher_id": 1
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+          - name: Authorization
+            value: Bearer
+              eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE3ODA4NDA4NzMsImV4cCI6MTc4MDg0NDQ3MywibmJmIjoxNzgwODQwODczLCJqdGkiOiJZWHY1RXhIdjc3SE9oWURDIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJpZCI6MSwibmFtZSI6IlN5YWhydWxsYWgiLCJlbWFpbCI6InN5YWhydWxsYWgubWFpbEBnbWFpbC5jb20ifQ.bQ_4Ao0MJsqxt8npeRwxtI7QWZRWfR5zOdiTRiIuT9c
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Voucher
+    meta:
+      id: fld_7aea0485c68e48339f2dfdde887e76de
+      created: 1780760143463
+      modified: 1780760143463
+      sortKey: -1780760143463
+      description: ""
+    children:
+      - url: localhost:8000/api/vouchers/redeem
+        name: Reedem
+        meta:
+          id: req_ac27466598af4c36b9ccc472be8af430
+          created: 1780760146808
+          modified: 1780842629126
+          isPrivate: false
+          description: ""
+          sortKey: -1780760146808
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "voucher_code": "DISC100K"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+          - name: Authorization
+            value: Bearer
+              eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE3ODA4NDA4NzMsImV4cCI6MTc4MDg0NDQ3MywibmJmIjoxNzgwODQwODczLCJqdGkiOiJZWHY1RXhIdjc3SE9oWURDIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJpZCI6MSwibmFtZSI6IlN5YWhydWxsYWgiLCJlbWFpbCI6InN5YWhydWxsYWgubWFpbEBnbWFpbC5jb20ifQ.bQ_4Ao0MJsqxt8npeRwxtI7QWZRWfR5zOdiTRiIuT9c
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8000/api/vouchers/
+        name: List Voucher
+        meta:
+          id: req_0a1c31fa0e0b435cbad85c440900762a
+          created: 1780806318559
+          modified: 1780806329260
+          isPrivate: false
+          description: ""
+          sortKey: -1780746359637
+        method: GET
+        body:
+          mimeType: application/json
+          text: ""
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.6.0
+            description: ""
+            disabled: false
+          - name: Authorization
+            value: Bearer
+              eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE3ODA4MDU5OTMsImV4cCI6MTc4MDgwOTU5MywibmJmIjoxNzgwODA1OTkzLCJqdGkiOiJXQUY5VGJSa2prUlFXamRYIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJpZCI6MSwibmFtZSI6IlN5YWhydWxsYWgiLCJlbWFpbCI6InN5YWhydWxsYWgubWFpbEBnbWFpbC5jb20ifQ.ksSZ1yz52qhsvnBj0VlomtbsPJIxAQllksUxEZsqEqE
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_f5bdd857c93f95967c038be548eaa0c5e3e98998
+    created: 1780636715246
+    modified: 1780638639742
+  cookies:
+    - id: cafcf53b-6a3f-48c5-8d8c-7caf2ae84b9d
+      key: XSRF-TOKEN
+      value: eyJpdiI6IjUwaDFjK2xsM3ZzL1ltZE5FYjVnZWc9PSIsInZhbHVlIjoiSTlCREpZVlI5TGFKWFJXTDMzay8reVBiT2M5QXZReVFOZStFY2IyVGpDNzgzOVhxcWhoaXdrV0ZsNTdoc0pJRDMwb0pUOTBBTkg4d2dvZXFxUEgxVHU2bzgwVXZ5SVp6QVcyTnZIRTM3TVkyUHZTWjhxZ1M4V1ordjdmVjZ4NS8iLCJtYWMiOiJiNTU2Y2Y1OWM0M2E2NzhiY2IyZTU0MmY5NDU5NTVhYzQwODMzYzk5YjBmZWQwNzUzNGI3OThmNjA4MmM0Yjg1IiwidGFnIjoiIn0%3D
+      domain: localhost
+      path: /
+      secure: false
+      httpOnly: false
+      hostOnly: true
+    - id: 7e179bc4-d56a-419b-9bea-873067310e7e
+      key: laravel_session
+      value: eyJpdiI6Imhab3Z0QjQxenhDL3lKWWlrRDIwcmc9PSIsInZhbHVlIjoiQkJCbkpPa3JITDcvWVQ1Z2FJYTJXaGcybGxHcWJ1a0FmdXIxYUpCREhSV0MwUVZDTmI0K3VpRDVRUHRTZk9xM09HTHUvUjBRRkljTGRKaG12NVN2Q05WU1FlWEdzTHJLL0NZeDJEcUFWb05WRDg0cG53ZjVVK2lHQnRVR2JuRWkiLCJtYWMiOiI5OWEwZDAzYmRmZGYzZjc4YWIwZjAyYzQ3OWVmMzk2YzBkODkzY2Q0YWQyOWU3YzIxOGM2ZGZkZjkxOGRkNGM4IiwidGFnIjoiIn0%3D
+      domain: localhost
+      path: /
+      secure: false
+      httpOnly: true
+      hostOnly: true
+environments:
+  name: Base Environment
+  meta:
+    id: env_f5bdd857c93f95967c038be548eaa0c5e3e98998
+    created: 1780636715245
+    modified: 1780636715245
+    isPrivate: false
