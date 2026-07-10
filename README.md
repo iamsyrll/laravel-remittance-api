@@ -103,6 +103,52 @@ Scheduler dijalankan setiap menit.
 
 Ketika transaksi berhasil diproses, sistem mengirim email ke pengguna melalui queue mail.
 
+## Arsitektur (Layered Architecture)
+
+Project ini menggunakan pendekatan layered architecture agar bisnis logic dipisahkan dari HTTP layer dan akses data.
+
+### Layer utama
+
+- Controller
+  - menerima request dari client
+  - memvalidasi input dasar
+  - memanggil service sesuai kebutuhan
+
+- Service
+  - berisi logika bisnis utama
+  - menangani proses transfer, profil, recipient, transaksi, voucher, dan auth
+
+- Repository
+  - bertanggung jawab atas akses data ke database
+  - memisahkan query dan manipulasi data dari service
+
+- Model
+  - merepresentasikan entitas utama seperti User, Transaction, Recipient, Country, dan Voucher
+
+- Job / Queue
+  - menangani proses async seperti transfer dan pengiriman email
+
+### Kelebihan pendekatan ini
+
+- kode lebih rapi dan mudah dipelihara
+- logika bisnis lebih mudah diuji
+- perubahan pada satu layer tidak terlalu memengaruhi layer lain
+- cocok untuk API yang berkembang secara bertahap
+
+### Komponen tambahan yang ikut mendukung arsitektur
+
+- Mail
+  - digunakan untuk mengirim email notifikasi transaksi
+  - contoh implementasinya ada pada kelas mail terkait transaksi selesai
+
+- Trait
+  - dipakai untuk menyertakan behavior reusable seperti response standar API
+  - membantu menjaga konsistensi output dari controller
+
+- Console / Command
+  - digunakan untuk menjalankan tugas berkala seperti expired transaction dan pemeriksaan transaksi stuck
+  - memudahkan maintenance lewat perintah artisan
+
 ## Teknologi yang Digunakan
 
 - PHP 8.1
